@@ -5,9 +5,8 @@
 <h1 align="center">Waseet</h1>
 
 <p align="center">A personal-agent gateway for <a href="https://opencode.ai">OpenCode</a>.<br>
-A household of persistent bots — each with its own personality, memory, skills and jobs,
-like Dots, Muse or Grok's characters, but self-hosted and wired into your chats.<br>
-Chat channels, private context, skills that grow.</p>
+The chats you already use · persistent bots with private memory · skills that grow · self-hosted.<br>
+A whole household of bots — like Dots, Muse or Grok's characters — each with its own personality and memory.</p>
 
 **Status:** early software. **Telegram — public beta.** **WhatsApp — alpha.**
 
