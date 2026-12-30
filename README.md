@@ -44,6 +44,8 @@ and talks to it over HTTP + SSE.
 - **A bot is a folder** (`bots/<name>/`): `SOUL.md`, `USER.md`, `MEMORY.md`,
   `THREADS.md`, `JOURNAL.md`, skills, config. The engine runs every session for
   that bot with the folder as its working directory, so the files *are* the bot.
+- **Many bots, one install** — a whole household of persistent bots with their
+  own homes, models and skills, that can message each other (see below).
 - **Anchor vs task sessions.** Each bot has one persistent session — its
   *anchor*, one continuous life shared across private chats. `/new` starts a
   clean task session that is disposable; anything worth keeping is written to
@@ -65,6 +67,30 @@ and talks to it over HTTP + SSE.
   capabilities; a `test` adapter simulates a platform with fault knobs.
 
 Deeper: **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)**.
+
+## Bots — a household, not one assistant
+
+If you have seen OpenAI's Dots, Meta's Muse or Grok's bot characters — several
+named agents, each with its own personality, memory and jobs — this is that,
+except self-hosted on your own machine and wired into your chats. One Waseet
+install runs as many bots as you want, side by side, each with its own home and
+its own persistent session:
+
+- **Add one:** `waseet bot add reviewer --description "Reviews pull requests"`.
+  It gets its own `SOUL`/`USER`/`MEMORY`/`THREADS`/`JOURNAL`, skills folder,
+  anchor session, model overrides and learning settings.
+- **Switch chats:** `/bot <name>` (alias `/use`) in a private chat moves that
+  lane to another bot; bare `/bot` lists the homes. Each channel can also have
+  its own `defaultBot`.
+- **Bots talk to each other** — the bot bus, via `bot_message`:
+  `tell` (notify, no reply owed), `ask` (a reply is owed), or `context` (a
+  silent durable note injected into the other bot's session — no turn, no
+  message). Send to one bot or `*` for all of them.
+- **Bot rooms:** a room whose members are you and your bots — no mention sends
+  to all of them, `@name` picks one, and they can mention each other.
+- Hand work over (a researcher bot, a coder bot, a scheduler bot), ask one for
+  a second opinion, or keep one bot quiet and one talkative — everything
+  (model, verbose level, learning cadence, channel overrides) is per bot.
 
 ## Yours to change — and easy to move in
 

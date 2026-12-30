@@ -125,9 +125,22 @@ also reachable over HTTP for the same calls (used by the CLI and by scripts).
 ## Multiple bots
 
 A bot is cheap: another home, another agent file, an optional `defaultBot` per
-channel. `/bot <name>` switches a private chat between bots. Bots can message
-each other through `bot_message` (tell / ask / broadcast), routed by the
-gateway without the engine knowing about it.
+channel. `/bot <name>` (alias `/use`) switches a private chat between bots;
+bare `/bot` lists them.
+
+Bots can message each other through the bot bus (`bot_message`), routed by the
+gateway without the engine knowing about it:
+
+- `tell` — notify, no reply owed
+- `ask` — a reply is owed (the recipient sees the `expecting` line)
+- `context` — no turn: the text becomes a durable instruction note on the
+  target's current session, injected at its next step boundary
+- `to: "*"` broadcasts to every other bot; the envelope (`from`, `chainId`,
+  `hop`) is runtime-owned so a message continues its sender's chain
+
+**Bot rooms** are rooms whose members are you and your bots: no mention
+broadcasts to all bound bots, `@name` addresses one, and bots may mention each
+other through the same bus.
 
 ## Automations, reminders and background runs
 
