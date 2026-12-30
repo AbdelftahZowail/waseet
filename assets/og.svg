@@ -16,24 +16,20 @@
   <rect width="1200" height="630" fill="url(#bg)"/>
   <rect width="1200" height="630" fill="url(#glow)"/>
 
-  <!-- mark -->
   <rect x="84" y="165" width="300" height="300" rx="68" fill="#0E1122"/>
   <path d="M176 382 V317 A58 58 0 0 1 292 317 V382" fill="none" stroke="#E9EEFF" stroke-width="18" stroke-linecap="round"/>
   <circle cx="234" cy="335" r="29" fill="url(#amber)"/>
 
-  <!-- wordmark -->
-  <text x="440" y="292" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-weight="700" font-size="150" letter-spacing="-4" fill="#EEF2FF">waseet</text>
+  <text x="438" y="232" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-weight="700" font-size="140" letter-spacing="-4" fill="#EEF2FF">waseet</text>
+  <text x="442" y="292" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="32" fill="#B8C3E8">Personal-agent gateway for OpenCode</text>
 
-  <!-- tagline -->
-  <text x="444" y="362" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="36" fill="#B8C3E8">Personal-agent gateway for OpenCode</text>
-  <text x="444" y="414" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="26" fill="#8E9BC4">Chat channels · persistent bots · private context</text>
+  <text x="442" y="352" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-weight="700" font-size="28" fill="#EEF2FF">Multiple bots — each with its own memory &amp; skills</text>
+  <text x="442" y="392" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="24" fill="#8E9BC4">Like Dots, Muse or Grok&#39;s characters — self-hosted</text>
 
-  <!-- channel status -->
-  <rect x="444" y="452" width="211" height="48" rx="24" fill="#1E2748"/>
-  <text x="460" y="483" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="23" fill="#DCE4FF">Telegram · beta</text>
-  <rect x="671" y="452" width="235" height="48" rx="24" fill="#1E2748"/>
-  <text x="687" y="483" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="23" fill="#DCE4FF">WhatsApp · alpha</text>
+  <rect x="442" y="430" width="211" height="48" rx="24" fill="#1E2748"/>
+  <text x="458" y="461" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="23" fill="#DCE4FF">Telegram · beta</text>
+  <rect x="669" y="430" width="235" height="48" rx="24" fill="#1E2748"/>
+  <text x="685" y="461" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="23" fill="#DCE4FF">WhatsApp · alpha</text>
 
-  <!-- url -->
-  <text x="444" y="560" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="26" fill="#7C8CFF">github.com/AbdelftahZowail/waseet</text>
+  <text x="442" y="560" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="26" fill="#7C8CFF">github.com/AbdelftahZowail/waseet</text>
 </svg>

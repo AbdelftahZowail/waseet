@@ -5,7 +5,9 @@
 <h1 align="center">Waseet</h1>
 
 <p align="center">A personal-agent gateway for <a href="https://opencode.ai">OpenCode</a>.<br>
-Give the engine a body: chat channels, persistent bots, private context, skills that grow.</p>
+A household of persistent bots — each with its own personality, memory, skills and jobs,
+like Dots, Muse or Grok's characters, but self-hosted and wired into your chats.<br>
+Chat channels, private context, skills that grow.</p>
 
 **Status:** early software. **Telegram — public beta.** **WhatsApp — alpha.**
 
