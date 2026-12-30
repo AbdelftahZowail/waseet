@@ -1,0 +1,20 @@
+{
+  "name": "edit coalescing",
+  "description": "Five edits inside the coalesce window collapse into one platform edit carrying the latest text.",
+  "knobs": { "coalesceMs": 1000 },
+  "steps": [
+    {
+      "inbound": { "id": "coalesce-1", "text": "start" },
+      "reply": {
+        "send": "draft",
+        "burstEdits": ["v1", "v2", "v3", "v4", "v5"]
+      }
+    }
+  ],
+  "expect": [
+    { "check": "requestedEdits", "eq": 5 },
+    { "check": "editCount", "eq": 1 },
+    { "check": "lastMessageIs", "text": "v5" },
+    { "check": "noFailures" }
+  ]
+}

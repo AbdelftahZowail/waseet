@@ -1,0 +1,22 @@
+{
+  "name": "duplicate inbound id dropped",
+  "description": "The same platform message id twice is dropped by the real gateway dedupe gate; only the first gets a reply.",
+  "steps": [
+    {
+      "inbound": { "id": "dup-1", "text": "first delivery" },
+      "reply": { "send": "answer-one" }
+    },
+    {
+      "inbound": { "id": "dup-1", "text": "second delivery (duplicate id)" },
+      "reply": { "send": "answer-two" }
+    }
+  ],
+  "expect": [
+    { "check": "droppedDuplicates", "eq": 1 },
+    { "check": "inboundCount", "eq": 1 },
+    { "check": "sendCount", "eq": 1 },
+    { "check": "sentContains", "text": "answer-one" },
+    { "check": "notSentContains", "text": "answer-two" },
+    { "check": "noFailures" }
+  ]
+}

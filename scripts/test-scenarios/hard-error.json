@@ -1,0 +1,19 @@
+{
+  "name": "injected hard error",
+  "description": "A scripted non-429 failure surfaces as a failed send; the rehearsal keeps the failure visible instead of pretending it delivered.",
+  "knobs": {
+    "maxRetries": 3,
+    "failures": [{ "at": 1, "kind": "error", "message": "injected boom" }]
+  },
+  "steps": [
+    {
+      "inbound": { "id": "hard-1", "text": "hello" },
+      "reply": { "send": "this must fail", "allowFailure": true }
+    }
+  ],
+  "expect": [
+    { "check": "failedCount", "min": 1 },
+    { "check": "sendCount", "eq": 0 },
+    { "check": "notSentContains", "text": "this must fail" }
+  ]
+}

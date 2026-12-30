@@ -1,0 +1,459 @@
+{
+  "menu": [
+    {
+      "name": "help",
+      "description": "this list, ours and the engine's"
+    },
+    {
+      "name": "new",
+      "description": "start a clean task session in this lane"
+    },
+    {
+      "name": "anchor",
+      "description": "open the bot's anchor session"
+    },
+    {
+      "name": "resume",
+      "description": "switch this lane to another session [n|id|title]"
+    },
+    {
+      "name": "sessions",
+      "description": "list sessions this lane can switch to [page | all]"
+    },
+    {
+      "name": "disconnect",
+      "description": "unbind this lane's session; it keeps running"
+    },
+    {
+      "name": "bot",
+      "description": "switch this DM to another bot home [name] (alias /use)"
+    },
+    {
+      "name": "models",
+      "description": "switch this session's model"
+    },
+    {
+      "name": "verbose",
+      "description": "progress display: off | tools | thoughts"
+    },
+    {
+      "name": "compact",
+      "description": "compact this session now"
+    },
+    {
+      "name": "btw",
+      "description": "ask a side question without interrupting [question]"
+    },
+    {
+      "name": "jobs",
+      "description": "reminders and scheduled jobs: see, pause, run, delete"
+    },
+    {
+      "name": "undo",
+      "description": "delete the last exchange from the chat"
+    },
+    {
+      "name": "approve",
+      "description": "approve the pending card in this lane"
+    },
+    {
+      "name": "deny",
+      "description": "deny the pending card; the reason is passed back"
+    },
+    {
+      "name": "stop",
+      "description": "stop the turn that is running"
+    },
+    {
+      "name": "status",
+      "description": "bot, lane, session, room and engine facts"
+    },
+    {
+      "name": "usage",
+      "description": "Claude and OpenCode limits, plus this session's tokens"
+    },
+    {
+      "name": "reflect",
+      "description": "review this conversation and draft skills"
+    },
+    {
+      "name": "review",
+      "description": "skill drafts: inspect, approve, reject"
+    },
+    {
+      "name": "curate",
+      "description": "maintenance pass over the skill library"
+    },
+    {
+      "name": "learning",
+      "description": "automatic reviews: on | off | auto | every | mode | curator | stop | status"
+    },
+    {
+      "name": "policy",
+      "description": "room etiquette + mention gate (groups)"
+    },
+    {
+      "name": "proactive",
+      "description": "may this bot speak unprompted: on | off"
+    },
+    {
+      "name": "fork",
+      "description": "fork this session and continue on the copy"
+    },
+    {
+      "name": "export",
+      "description": "send this session's transcript as a JSON file"
+    },
+    {
+      "name": "native_01",
+      "description": "Native command 1 with a description long enough to make /help exercise its character cap."
+    },
+    {
+      "name": "native_02",
+      "description": "Native command 2 with a description long enough to make /help exercise its character cap."
+    },
+    {
+      "name": "native_03",
+      "description": "Native command 3 with a description long enough to make /help exercise its character cap."
+    },
+    {
+      "name": "native_04",
+      "description": "Native command 4 with a description long enough to make /help exercise its character cap."
+    },
+    {
+      "name": "native_05",
+      "description": "Native command 5 with a description long enough to make /help exercise its character cap."
+    },
+    {
+      "name": "native_06",
+      "description": "Native command 6 with a description long enough to make /help exercise its character cap."
+    },
+    {
+      "name": "native_07",
+      "description": "Native command 7 with a description long enough to make /help exercise its character cap."
+    },
+    {
+      "name": "native_08",
+      "description": "Native command 8 with a description long enough to make /help exercise its character cap."
+    },
+    {
+      "name": "native_09",
+      "description": "Native command 9 with a description long enough to make /help exercise its character cap."
+    },
+    {
+      "name": "native_10",
+      "description": "Native command 10 with a description long enough to make /help exercise its character cap."
+    },
+    {
+      "name": "native_11",
+      "description": "Native command 11 with a description long enough to make /help exercise its character cap."
+    },
+    {
+      "name": "native_12",
+      "description": "Native command 12 with a description long enough to make /help exercise its character cap."
+    },
+    {
+      "name": "native_13",
+      "description": "Native command 13 with a description long enough to make /help exercise its character cap."
+    },
+    {
+      "name": "native_14",
+      "description": "Native command 14 with a description long enough to make /help exercise its character cap."
+    },
+    {
+      "name": "native_15",
+      "description": "Native command 15 with a description long enough to make /help exercise its character cap."
+    },
+    {
+      "name": "native_16",
+      "description": "Native command 16 with a description long enough to make /help exercise its character cap."
+    },
+    {
+      "name": "native_17",
+      "description": "Native command 17 with a description long enough to make /help exercise its character cap."
+    },
+    {
+      "name": "native_18",
+      "description": "Native command 18 with a description long enough to make /help exercise its character cap."
+    },
+    {
+      "name": "native_19",
+      "description": "Native command 19 with a description long enough to make /help exercise its character cap."
+    },
+    {
+      "name": "native_20",
+      "description": "Native command 20 with a description long enough to make /help exercise its character cap."
+    },
+    {
+      "name": "native_21",
+      "description": "Native command 21 with a description long enough to make /help exercise its character cap."
+    },
+    {
+      "name": "native_22",
+      "description": "Native command 22 with a description long enough to make /help exercise its character cap."
+    },
+    {
+      "name": "native_23",
+      "description": "Native command 23 with a description long enough to make /help exercise its character cap."
+    },
+    {
+      "name": "native_24",
+      "description": "Native command 24 with a description long enough to make /help exercise its character cap."
+    },
+    {
+      "name": "native_25",
+      "description": "Native command 25 with a description long enough to make /help exercise its character cap."
+    },
+    {
+      "name": "native_26",
+      "description": "Native command 26 with a description long enough to make /help exercise its character cap."
+    },
+    {
+      "name": "native_27",
+      "description": "Native command 27 with a description long enough to make /help exercise its character cap."
+    },
+    {
+      "name": "native_28",
+      "description": "Native command 28 with a description long enough to make /help exercise its character cap."
+    },
+    {
+      "name": "native_29",
+      "description": "Native command 29 with a description long enough to make /help exercise its character cap."
+    },
+    {
+      "name": "native_30",
+      "description": "Native command 30 with a description long enough to make /help exercise its character cap."
+    },
+    {
+      "name": "native_31",
+      "description": "Native command 31 with a description long enough to make /help exercise its character cap."
+    },
+    {
+      "name": "native_32",
+      "description": "Native command 32 with a description long enough to make /help exercise its character cap."
+    },
+    {
+      "name": "native_33",
+      "description": "Native command 33 with a description long enough to make /help exercise its character cap."
+    },
+    {
+      "name": "native_34",
+      "description": "Native command 34 with a description long enough to make /help exercise its character cap."
+    },
+    {
+      "name": "native_35",
+      "description": "Native command 35 with a description long enough to make /help exercise its character cap."
+    },
+    {
+      "name": "native_36",
+      "description": "Native command 36 with a description long enough to make /help exercise its character cap."
+    },
+    {
+      "name": "native_37",
+      "description": "Native command 37 with a description long enough to make /help exercise its character cap."
+    },
+    {
+      "name": "native_38",
+      "description": "Native command 38 with a description long enough to make /help exercise its character cap."
+    },
+    {
+      "name": "native_39",
+      "description": "Native command 39 with a description long enough to make /help exercise its character cap."
+    },
+    {
+      "name": "native_40",
+      "description": "Native command 40 with a description long enough to make /help exercise its character cap."
+    },
+    {
+      "name": "native_41",
+      "description": "Native command 41 with a description long enough to make /help exercise its character cap."
+    },
+    {
+      "name": "native_42",
+      "description": "Native command 42 with a description long enough to make /help exercise its character cap."
+    },
+    {
+      "name": "native_43",
+      "description": "Native command 43 with a description long enough to make /help exercise its character cap."
+    },
+    {
+      "name": "native_44",
+      "description": "Native command 44 with a description long enough to make /help exercise its character cap."
+    },
+    {
+      "name": "native_45",
+      "description": "Native command 45 with a description long enough to make /help exercise its character cap."
+    }
+  ],
+  "help": [
+    {
+      "text": "waseet — one gateway, your bots.\n\ncommands:\n/help — this list, ours and the engine's\n/new — start a clean task session in this lane\n/anchor — open the bot's anchor session\n/resume — switch this lane to another session [n|id|title]\n/sessions — list sessions this lane can switch to [page | all]\n/disconnect — unbind this lane's session; it keeps running\n/bot — switch this DM to another bot home [name] (alias /use)\n/models — switch this session's model\n/verbose — progress display: off | tools | thoughts\n/compact — compact this session now\n/btw — ask a side question without interrupting [question]\n/jobs — reminders and scheduled jobs: see, pause, run, delete\n/undo — delete the last exchange from the chat\n/approve — approve the pending card in this lane\n/deny — deny the pending card; the reason is passed back\n/stop — stop the turn that is running\n/status — bot, lane, session, room and engine facts\n/usage — Claude and OpenCode limits, plus this session's tokens\n/reflect — review this conversation and draft skills\n/review — skill drafts: inspect, approve, reject\n/curate — maintenance pass over the skill library\n/learning — automatic reviews: on | off | auto | every | mode | curator | stop | status\n/policy — room etiquette + mention gate (groups)\n/proactive — may this bot speak unprompted: on | off\n/fork — fork this session and continue on the copy\n/export — send this session's transcript as a JSON file\n\nnative:\nnative_01 — Native command 1 with a description long enough to make /help exercise its character cap.\nnative_02 — Native command 2 with a description long enough to make /help exercise its character cap.\nnative_03 — Native command 3 with a description long enough to make /help exercise its character cap.\nnative_04 — Native command 4 with a description long enough to make /help exercise its character cap.\nnative_05 — Native command 5 with a description long enough to make /help exercise its character cap.\nnative_06 — Native command 6 with a description long enough to make /help exercise its character cap.\nnative_07 — Native command 7 with a description long enough to make /help exercise its character cap.\nnative_08 — Native command 8 with a description long enough to make /help exercise its character cap.\nnative_09 — Native command 9 with a description long enough to make /help exercise its character cap.\nnative_10 — Native command 10 with a description long enough to make /help exercise its character cap.\nnative_11 — Native command 11 with a description long enough to make /help exercise its character cap.\nnative_12 — Native command 12 with a description long enough to make /help exercise its character cap.\nnative_13 — Native command 13 with a description long enough to make /help exercise its character cap.\nnative_14 — Native command 14 with a description long enough to make /help exercise its character cap.\nnative_15 — Native command 15 with a description long enough to make /help exercise its character cap.\n+30 more",
+      "buttons": null
+    }
+  ],
+  "sessions": [
+    {
+      "text": "sessions 1/2 (12) — /resume <n|id|title>, or tap one:\n\n1. Plain session 1 — ain_01\n2. Plain session 2 — ain_02\n3. Plain session 3 — ain_03\n4. Plain session 4 — ain_04\n5. Plain session 5 — ain_05\n6. Plain session 6 — ain_06\n7. Plain session 7 — ain_07\n8. Plain session 8 — ain_08",
+      "buttons": [
+        {
+          "label": "1. Plain session 1",
+          "value": "cmd:resume:ses_plain_01"
+        },
+        {
+          "label": "2. Plain session 2",
+          "value": "cmd:resume:ses_plain_02"
+        },
+        {
+          "label": "3. Plain session 3",
+          "value": "cmd:resume:ses_plain_03"
+        },
+        {
+          "label": "4. Plain session 4",
+          "value": "cmd:resume:ses_plain_04"
+        },
+        {
+          "label": "5. Plain session 5",
+          "value": "cmd:resume:ses_plain_05"
+        },
+        {
+          "label": "6. Plain session 6",
+          "value": "cmd:resume:ses_plain_06"
+        },
+        {
+          "label": "7. Plain session 7",
+          "value": "cmd:resume:ses_plain_07"
+        },
+        {
+          "label": "8. Plain session 8",
+          "value": "cmd:resume:ses_plain_08"
+        },
+        {
+          "label": "all",
+          "value": "cmd:sessions:all"
+        },
+        {
+          "label": "next ▶",
+          "value": "cmd:sessions:1"
+        }
+      ]
+    }
+  ],
+  "sessions2": [
+    {
+      "text": "sessions 2/2 (12) — /resume <n|id|title>, or tap one:\n\n9. Plain session 9 — ain_09\n10. Plain session 10 — ain_10\n11. Plain session 11 — ain_11\n12. Plain session 12 — ain_12",
+      "buttons": [
+        {
+          "label": "9. Plain session 9",
+          "value": "cmd:resume:ses_plain_09"
+        },
+        {
+          "label": "10. Plain session 10",
+          "value": "cmd:resume:ses_plain_10"
+        },
+        {
+          "label": "11. Plain session 11",
+          "value": "cmd:resume:ses_plain_11"
+        },
+        {
+          "label": "12. Plain session 12",
+          "value": "cmd:resume:ses_plain_12"
+        },
+        {
+          "label": "◀ prev",
+          "value": "cmd:sessions:0"
+        },
+        {
+          "label": "all",
+          "value": "cmd:sessions:all"
+        }
+      ]
+    }
+  ],
+  "sessionsAll": [
+    {
+      "text": "other engine sessions 1/1 (3) — numbers continue after 12; /resume <n|id|title>, or tap one:\n\n13. Other 1 — ther_1\n14. Other 2 — ther_2\n15. Other 3 — ther_3",
+      "buttons": [
+        {
+          "label": "13. Other 1",
+          "value": "cmd:resume:ses_other_1"
+        },
+        {
+          "label": "14. Other 2",
+          "value": "cmd:resume:ses_other_2"
+        },
+        {
+          "label": "15. Other 3",
+          "value": "cmd:resume:ses_other_3"
+        },
+        {
+          "label": "bots",
+          "value": "cmd:sessions:0"
+        }
+      ]
+    }
+  ],
+  "resume": [
+    {
+      "text": "sessions 1/2 (12) — /resume <n|id|title>, or tap one:\n\n1. Plain session 1 — ain_01\n2. Plain session 2 — ain_02\n3. Plain session 3 — ain_03\n4. Plain session 4 — ain_04\n5. Plain session 5 — ain_05\n6. Plain session 6 — ain_06\n7. Plain session 7 — ain_07\n8. Plain session 8 — ain_08",
+      "buttons": [
+        {
+          "label": "1. Plain session 1",
+          "value": "cmd:resume:ses_plain_01"
+        },
+        {
+          "label": "2. Plain session 2",
+          "value": "cmd:resume:ses_plain_02"
+        },
+        {
+          "label": "3. Plain session 3",
+          "value": "cmd:resume:ses_plain_03"
+        },
+        {
+          "label": "4. Plain session 4",
+          "value": "cmd:resume:ses_plain_04"
+        },
+        {
+          "label": "5. Plain session 5",
+          "value": "cmd:resume:ses_plain_05"
+        },
+        {
+          "label": "6. Plain session 6",
+          "value": "cmd:resume:ses_plain_06"
+        },
+        {
+          "label": "7. Plain session 7",
+          "value": "cmd:resume:ses_plain_07"
+        },
+        {
+          "label": "8. Plain session 8",
+          "value": "cmd:resume:ses_plain_08"
+        },
+        {
+          "label": "all",
+          "value": "cmd:sessions:all"
+        },
+        {
+          "label": "next ▶",
+          "value": "cmd:sessions:1"
+        }
+      ]
+    }
+  ],
+  "resume2": [
+    {
+      "text": "↪ switched this lane to \"Plain session 2\" (ain_02)",
+      "buttons": [
+        {
+          "label": "sessions",
+          "value": "cmd:resume"
+        }
+      ]
+    }
+  ],
+  "more": [
+    {
+      "text": "Unknown command `more`. Send /help to see what's available.",
+      "buttons": null
+    }
+  ]
+}

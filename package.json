@@ -1,0 +1,33 @@
+{
+  "name": "waseet",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Personal-agent gateway for OpenCode: chat channels, persistent bots, private context, skills that grow.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AbdelftahZowail/waseet.git"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "waseet": "bin/waseet.mjs"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/copy-manifests.mjs",
+    "dev": "tsc -p tsconfig.json --watch",
+    "start": "node dist/core/gateway.js",
+    "smoke": "node scripts/smoke-runner.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "baileys": "^7.2.0",
+    "qrcode": "^1.5.4",
+    "qrcode-terminal": "^0.12.0"
+  }
+}

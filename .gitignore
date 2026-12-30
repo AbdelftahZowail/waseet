@@ -1,0 +1,24 @@
+node_modules/
+dist/
+dist.prev/
+dist.tmp/
+
+# runtime state and credentials
+config/
+data/
+trash/
+backups/
+*.log
+.env
+
+# bot homes hold personal data — only the shared skills tier is tracked
+bots/*/
+!bots/.opencode/
+
+# generated per host: the reviewer's permission block carries an absolute home
+bots/*/.opencode/opencode.json
+# credentials and per-run state for staged jobs
+bots/*/jobs/state/
+
+# local reference copies (third-party code, never committed)
+.research/

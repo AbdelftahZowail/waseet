@@ -1,0 +1,18 @@
+# Template, not a unit to copy: `waseet setup --install-service` fills in the
+# @…@ values for this checkout and writes ~/.config/systemd/user/waseet.service.
+[Unit]
+Description=Waseet gateway (personal agent channels)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=@REPO@
+ExecStart=@NODE@ dist/core/gateway.js
+Restart=on-failure
+RestartSec=2
+Environment=WASEET_CONFIG=@CONFIG@
+Environment=WASEET_DATA_DIR=@DATA@
+
+[Install]
+WantedBy=default.target

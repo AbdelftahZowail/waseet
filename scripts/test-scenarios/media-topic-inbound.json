@@ -1,0 +1,23 @@
+{
+  "name": "media + topic inbound",
+  "description": "A FileRef and a forum thread id all normalize onto the Inbound the adapter hands the gateway.",
+  "steps": [
+    {
+      "inbound": {
+        "id": "media-1",
+        "text": "look at this",
+        "mentionsBot": true,
+        "channel": "forum-chat",
+        "kind": "group",
+        "threadId": "42",
+        "file": { "name": "probe.png", "mime": "image/png", "size": 1024 }
+      },
+      "reply": { "send": "got the file" }
+    }
+  ],
+  "expect": [
+    { "check": "inboundCount", "eq": 1 },
+    { "check": "sentContains", "text": "got the file" },
+    { "check": "noFailures" }
+  ]
+}

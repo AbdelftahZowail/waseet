@@ -1,0 +1,19 @@
+{
+  "id": "telegram",
+  "kind": "adapter",
+  "api": 1,
+  "entry": "./index.ts",
+  "capabilities": {
+    "edit": true,
+    "buttons": true,
+    "threads": true,
+    "files": true,
+    "fileOut": true,
+    "typing": true,
+    "draft": true,
+    "keyboards": true,
+    "progressLog": true,
+    "maxLen": 4096,
+    "markdown": "limited"
+  }
+}

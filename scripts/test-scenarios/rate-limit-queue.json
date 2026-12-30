@@ -1,0 +1,16 @@
+{
+  "name": "rate limit queue mode",
+  "description": "Three messages against a two-per-second send cap queue instead of failing; all three arrive.",
+  "knobs": { "maxSendsPerSec": 2, "rateLimitMode": "queue" },
+  "steps": [
+    {
+      "inbound": { "id": "rate-1", "text": "burst" },
+      "reply": { "sends": ["one", "two", "three"] }
+    }
+  ],
+  "expect": [
+    { "check": "sendCount", "eq": 3 },
+    { "check": "rateLimitedCount", "min": 1 },
+    { "check": "noFailures" }
+  ]
+}

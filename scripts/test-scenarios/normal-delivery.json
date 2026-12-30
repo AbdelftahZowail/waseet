@@ -1,0 +1,16 @@
+{
+  "name": "normal delivery",
+  "description": "A plain inbound turns into one delivered outbound message.",
+  "knobs": { "latencyMs": 5, "jitterMs": 0 },
+  "steps": [
+    {
+      "inbound": { "id": "normal-1", "text": "hello", "mentionsBot": true },
+      "reply": { "send": "pong: hello" }
+    }
+  ],
+  "expect": [
+    { "check": "sentContains", "text": "pong: hello" },
+    { "check": "sendCount", "eq": 1 },
+    { "check": "noFailures" }
+  ]
+}

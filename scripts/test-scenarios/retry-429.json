@@ -1,0 +1,20 @@
+{
+  "name": "retry after 429",
+  "description": "The first outbound call answers 429 with retry_after; the adapter retries and the message is delivered exactly once.",
+  "knobs": {
+    "maxRetries": 3,
+    "failures": [{ "at": 1, "kind": "429", "retryAfterSec": 0.05 }]
+  },
+  "steps": [
+    {
+      "inbound": { "id": "retry-1", "text": "hello" },
+      "reply": { "send": "recovered after 429" }
+    }
+  ],
+  "expect": [
+    { "check": "sentContains", "text": "recovered after 429" },
+    { "check": "sendCount", "eq": 1 },
+    { "check": "retryCount", "min": 1 },
+    { "check": "noFailures" }
+  ]
+}

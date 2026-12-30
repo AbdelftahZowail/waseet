@@ -1,0 +1,21 @@
+{
+  "id": "test",
+  "kind": "adapter",
+  "api": 1,
+  "entry": "./index.ts",
+  "capabilities": {
+    "edit": true,
+    "buttons": true,
+    "threads": true,
+    "files": true,
+    "fileOut": true,
+    "typing": true,
+    "draft": false,
+    "maxLen": 4096,
+    "markdown": "limited"
+  },
+  "config": {
+    "enabled": false,
+    "comment": "Set channels.test.enabled=true only in a throwaway config. Every knob lives under channels.test.knobs; caps under channels.test.caps; the localhost console under channels.test.console."
+  }
+}

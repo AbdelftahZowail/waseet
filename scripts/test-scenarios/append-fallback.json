@@ -1,0 +1,18 @@
+{
+  "name": "append fallback (caps.edit=false)",
+  "description": "Without an edit cap, rendered chunks arrive as separate appended messages and no edit call is made.",
+  "caps": { "edit": false },
+  "knobs": { "coalesceMs": 0 },
+  "steps": [
+    {
+      "inbound": { "id": "append-1", "text": "tell me about the sea" },
+      "reply": { "stream": ["The sea ", "is ", "calm."] }
+    }
+  ],
+  "expect": [
+    { "check": "sendCount", "eq": 3 },
+    { "check": "editCount", "eq": 0 },
+    { "check": "concatenatedContains", "text": "The sea is calm." },
+    { "check": "noFailures" }
+  ]
+}

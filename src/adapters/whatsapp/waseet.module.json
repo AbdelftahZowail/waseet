@@ -1,0 +1,23 @@
+{
+  "id": "whatsapp",
+  "kind": "adapter",
+  "api": 1,
+  "entry": "./index.ts",
+  "capabilities": {
+    "edit": true,
+    "buttons": false,
+    "threads": false,
+    "files": true,
+    "fileOut": true,
+    "typing": true,
+    "draft": false,
+    "maxLen": 4096,
+    "markdown": "limited"
+  },
+  "config": {
+    "enabled": false,
+    "mode": "dedicated",
+    "sessionDir": "data/whatsapp-auth",
+    "comment": "Set channels.whatsapp.enabled=true after pairing with `waseet whatsapp login`. Dedicated number only; pairing is `waseet pair whatsapp <sender id>`."
+  }
+}
