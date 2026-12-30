@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1B2140"/>
+      <stop offset="1" stop-color="#0B0E1D"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.22" cy="0.5" r="0.45">
+      <stop offset="0" stop-color="#2A3566" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#0B0E1D" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="amber" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFD36B"/>
+      <stop offset="1" stop-color="#F59A1B"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+
+  <!-- mark -->
+  <rect x="84" y="165" width="300" height="300" rx="68" fill="#0E1122"/>
+  <path d="M176 382 V317 A58 58 0 0 1 292 317 V382" fill="none" stroke="#E9EEFF" stroke-width="18" stroke-linecap="round"/>
+  <circle cx="234" cy="335" r="29" fill="url(#amber)"/>
+
+  <!-- wordmark -->
+  <text x="440" y="292" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-weight="700" font-size="150" letter-spacing="-4" fill="#EEF2FF">waseet</text>
+
+  <!-- tagline -->
+  <text x="444" y="362" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="36" fill="#B8C3E8">Personal-agent gateway for OpenCode</text>
+  <text x="444" y="414" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="26" fill="#8E9BC4">Chat channels · persistent bots · private context</text>
+
+  <!-- channel status -->
+  <rect x="444" y="452" width="211" height="48" rx="24" fill="#1E2748"/>
+  <text x="460" y="483" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="23" fill="#DCE4FF">Telegram · beta</text>
+  <rect x="671" y="452" width="235" height="48" rx="24" fill="#1E2748"/>
+  <text x="687" y="483" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="23" fill="#DCE4FF">WhatsApp · alpha</text>
+
+  <!-- url -->
+  <text x="444" y="560" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="26" fill="#7C8CFF">github.com/AbdelftahZowail/waseet</text>
+</svg>
