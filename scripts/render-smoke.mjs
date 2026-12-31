@@ -899,6 +899,54 @@ async function* toolsThenAnswer() {
 }
 
 {
+  // Long reasoning keeps scrolling: the window shows the newest text, not a
+  // frozen opening excerpt, and is larger than the old 300-char thought line.
+  const fake = makeAdapter({ edit: true })
+  const long = "OLD-HEAD-MARK " + "a".repeat(700) + " TAIL-MARK"
+  async function* longThoughts() {
+    yield event("session.execution.started", { sessionID: SID })
+    yield event("session.reasoning.started", { sessionID: SID, assistantMessageID: "m1", ordinal: 0 })
+    yield event("session.reasoning.delta", { sessionID: SID, assistantMessageID: "m1", ordinal: 0, delta: long.slice(0, 200) })
+    await delay(600)
+    yield event("session.reasoning.delta", { sessionID: SID, assistantMessageID: "m1", ordinal: 0, delta: long.slice(200) })
+    await delay(600)
+    yield event("session.reasoning.ended", { sessionID: SID, assistantMessageID: "m1", ordinal: 0, text: long })
+    yield started()
+    yield delta("Done.")
+    yield succeeded()
+  }
+  const renderer = new StreamRenderer(fake.adapter, { throttleMs: 0, firstPaintMs: 0, verbose: "thoughts" })
+  await renderer.render(SID, longThoughts(), ROOM).done
+  const frames = fake.calls
+    .filter((call) => (call.method === "send" || call.method === "edit") && String(call.text).includes("💭"))
+    .map((call) => String(call.text))
+  const last = frames.at(-1) ?? ""
+  check("p2) long reasoning scrolls to its newest text", last.includes("TAIL-MARK") && !last.includes("OLD-HEAD-MARK"), last.slice(0, 80))
+  check("p2) reasoning window is larger than the old 300-char cap", last.length > 400, `${last.length} chars`)
+}
+
+{
+  const fake = makeAdapter({ edit: true, buttons: true, keyboards: true, progressLog: true })
+  const long = "ACT-HEAD-MARK " + "b".repeat(700) + " ACT-TAIL"
+  const events = [
+    event("session.execution.started", { sessionID: SID }),
+    event("session.reasoning.delta", { sessionID: SID, assistantMessageID: "m1", ordinal: 0, delta: long }),
+    event("session.reasoning.ended", { sessionID: SID, assistantMessageID: "m1", ordinal: 0, text: long }),
+    started(),
+    delta("ok"),
+    succeeded(),
+  ]
+  const renderer = new StreamRenderer(fake.adapter, { throttleMs: 0, firstPaintMs: 0, verbose: "thoughts", stopValue: "cmd:stop:ses_render_smoke" })
+  await renderer.render(SID, sourceOf(...events), ROOM).done
+  const frames = fake.calls
+    .filter((call) => (call.method === "send" || call.method === "edit") && String(call.text).includes("💭"))
+    .map((call) => String(call.text))
+  const last = frames.at(-1) ?? ""
+  check("p2) activity thought scrolls to its newest text", last.includes("ACT-TAIL") && !last.includes("ACT-HEAD-MARK"), last.slice(0, 80))
+  check("p2) activity thought is larger than the old 300-char cap", last.length > 400, `${last.length} chars`)
+}
+
+{
   // Un-minimized (2026-12-16 revert): two assistant steps of one turn persist
   // as TWO messages, one per step; every byte of both steps survives, in
   // order, and no step is folded into another.

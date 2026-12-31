@@ -229,8 +229,18 @@ interface ToolState {
 const PROGRESS_THROTTLE_MS = 500
 /** Keep the progress message to one screenful. */
 const PROGRESS_MAX_LINES = 8
-/** How much of the reasoning to show in "thoughts" mode (from the start). */
-const THOUGHT_WINDOW_CHARS = 500
+/** How much of the reasoning to show in "thoughts" mode: a rolling window from the end. */
+const THOUGHT_WINDOW_CHARS = 600
+/**
+ * The visible slice of reasoning: flattened to one line and kept to the newest
+ * THOUGHT_WINDOW_CHARS characters, so a long thought keeps scrolling instead of
+ * freezing on its opening words.
+ */
+function thoughtWindow(text: string): string {
+  const flat = text.replace(/\s+/g, " ").trim()
+  if (flat.length <= THOUGHT_WINDOW_CHARS) return flat
+  return `…${flat.slice(-(THOUGHT_WINDOW_CHARS - 1))}`
+}
 /** Draft updates are cheap (no message ids, no edit limits). */
 const DRAFT_THROTTLE_MS = 350
 /**
@@ -1564,11 +1574,7 @@ class Turn {
     if (entry.kind === "tool") return this.activityToolLine(entry.id ?? "")
     const raw = (entry.text ?? "").trim()
     if (raw === "") return ""
-    if (entry.kind === "thought") {
-      const flat = raw.replace(/\s+/g, " ")
-      const short = flat.length > 300 ? `${flat.slice(0, 299)}…` : flat
-      return `💭 ${short}`
-    }
+    if (entry.kind === "thought") return `💭 ${thoughtWindow(raw)}`
     const flat = raw
     return flat.length > 500 ? `${flat.slice(0, 499)}…` : flat
   }
@@ -2194,7 +2200,7 @@ class Turn {
     this.progressBlocked = false
     this.thought += delta
     if (this.thought.length > THOUGHT_WINDOW_CHARS * 2) {
-      this.thought = this.thought.slice(0, THOUGHT_WINDOW_CHARS)
+      this.thought = this.thought.slice(-(THOUGHT_WINDOW_CHARS * 2))
     }
     this.scheduleProgress()
   }
@@ -2209,8 +2215,7 @@ class Turn {
       parts.push(["```", ...lines, "```"].join("\n"))
     }
     if (this.thought !== "") {
-      const head = this.thought.trim().slice(0, THOUGHT_WINDOW_CHARS)
-      parts.push(`💭 ${head}`)
+      parts.push(`💭 ${thoughtWindow(this.thought)}`)
     }
     return parts.join("\n")
   }
@@ -2251,10 +2256,10 @@ class Turn {
     try {
       const text = await this.reasoningTail()
       if (typeof text !== "string" || text.trim() === "") return
-      const head = text.trim().slice(0, THOUGHT_WINDOW_CHARS)
-      if (head === this.lastThought) return
-      this.lastThought = head
-      this.thought = head
+      const shown = thoughtWindow(text)
+      if (shown === this.lastThought) return
+      this.lastThought = shown
+      this.thought = text
       this.progressBlocked = false
       // The fallback only produces a value every 1.8 s: paint it now instead
       // of stacking another throttle interval on top.
