@@ -22,7 +22,6 @@ const ROOT = fileURLToPath(new URL("..", import.meta.url))
 const OFFLINE = [
   "account-usage",
   "approvals",
-  "bots-cli",
   "bus",
   "config-modules",
   "context",
@@ -49,7 +48,7 @@ const OFFLINE = [
   "whatsapp",
 ]
 
-const ENGINE = ["automation", "engine", "isolation", "m0-acceptance", "router", "test"]
+const ENGINE = ["automation", "bots-cli", "engine", "isolation", "m0-acceptance", "router", "test"]
 
 function fileFor(name) {
   const candidates = [

@@ -665,7 +665,9 @@ source5.push(execStarted(SID5))
 source5.push(rStarted(SID5, "msg_think_5", 0))
 source5.push(rDelta(SID5, "msg_think_5", 0, "first"))
 source5.push(rEnded(SID5, "msg_think_5", 0, "first"))
-await sleep(50)
+// Let the held first paint send ("first") before the second thought arrives, so
+// the second thought produces a real mid-turn activity edit (the 429 target).
+await sleep(250)
 source5.push(rStarted(SID5, "msg_think_5b", 0))
 source5.push(rDelta(SID5, "msg_think_5b", 0, "second"))
 source5.push(rEnded(SID5, "msg_think_5b", 0, "second"))
@@ -675,6 +677,12 @@ source5.push(textDelta(SID5, "Final 5", "msg_answer_5", 1))
 source5.push(textEnded(SID5, "Final 5", "msg_answer_5", 1))
 source5.push(succeeded(SID5))
 await handle5.done
+// The 429 retry waits retry_after (1 s) in the adapter queue: give it time to
+// land before stopping the adapter, instead of racing stop() against it.
+await waitFor(
+  () => chat5.calls.some((c) => c.method === "editMessageText" && c.ok),
+  4000,
+)
 await adapter5.stop()
 {
   check("5) 429 did not lose the activity", chat5.messages.some((m) => m.visibleText === "Final 5") && chat5.messages.length === 1, JSON.stringify(chat5.messages.map((m) => m.visibleText)))
